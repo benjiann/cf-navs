@@ -1,0 +1,28 @@
+name = "cf-navs"
+main = "worker/index.ts"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+
+# 编译后的 Svelte 静态资源；SPA 模式，未命中的路径回退到 index.html
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+# 初始管理员用户名（首次部署用，之后可在后台修改）
+INIT_ADMIN_USER = "admin"
+# 初始密码请用 secret，不要写明文：
+#   wrangler secret put INIT_ADMIN_PASSWORD
+# Token 有效期（秒），默认 7 天
+SESSION_TTL = "604800"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-navs-db"
+database_id = "d9ee1951-5a6d-4aa4-88ae-6d6f4fbe3aaf"
+
+[[kv_namespaces]]
+binding = "SESSION"
+id = "2f89bdc190cd4ccf83fa81d4816c2a95"
